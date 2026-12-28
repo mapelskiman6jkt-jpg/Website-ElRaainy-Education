@@ -105,18 +105,14 @@
     .sec-head h2 { font-size: clamp(24px, 3vw, 34px); font-weight: 800; margin: 10px 0 8px; letter-spacing: -0.02em; }
     .sec-head p { color: var(--muted); font-size: 15px; margin: 0; }
 
-    /* PRICING */
-    .calc-box {
-      background: #fff; border: 1px solid var(--border); border-radius: 18px; padding: 20px 24px;
-      max-width: 620px; margin: 0 auto 30px; box-shadow: 0 4px 20px rgba(15,23,42,0.04);
-    }
+    /* PACKAGES */
     .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
     .price-card {
       background: #fff; border: 1.5px solid var(--border); border-radius: 22px; padding: 30px;
       display: flex; flex-direction: column; justify-content: space-between;
     }
     .price-card.featured { border-color: var(--emerald); box-shadow: 0 20px 50px -24px rgba(4,120,87,0.4); }
-    .price-amt { font-size: 32px; font-weight: 800; color: var(--navy); margin: 12px 0 4px; }
+    .price-slot { min-height: 20px; margin: 8px 0 4px; font-size: 28px; font-weight: 800; color: var(--navy); }
     .price-list { list-style: none; padding: 0; margin: 18px 0 24px; font-size: 13.5px; color: var(--muted); }
     .price-list li { margin-bottom: 10px; display: flex; gap: 8px; align-items: flex-start; }
 
@@ -206,7 +202,7 @@
       </a>
       <div class="nav-links">
         <a href="#beranda">Beranda</a>
-        <a href="#harga">Paket &amp; Harga</a>
+        <a href="#paket">Paket</a>
         <a href="#fitur">Kenapa Kami</a>
         <a href="#perbandingan">Perbandingan</a>
         <a href="#simulasi">Simulasi Peran</a>
@@ -261,21 +257,13 @@
     </div>
   </div>
 
-  <!-- PRICING -->
-  <section class="bg-slate" id="harga">
+  <!-- PACKAGES (HARGA & ESTIMASI DIKOSONGKAN, DIATUR DARI SUPER ADMIN) -->
+  <section class="bg-slate" id="paket">
     <div class="container">
       <div class="sec-head">
-        <span class="pill">Transparan &amp; Terjangkau</span>
-        <h2>Pilih 2 Paket Resmi Sesuai Kebutuhan Sekolah</h2>
-        <p>Harga di bawah merupakan estimasi per siswa/tahun dan dapat disesuaikan dengan skala sekolah atau yayasan.</p>
-      </div>
-
-      <div class="calc-box">
-        <div style="display:flex;justify-content:space-between;font-weight:700;font-size:14px;margin-bottom:8px;">
-          <span>Simulasi Jumlah Siswa:</span>
-          <span style="color:var(--emerald);" id="studentCountLabel">500 Siswa</span>
-        </div>
-        <input type="range" id="studentSlider" min="100" max="2000" step="50" value="500" oninput="updateCalc()" style="margin:0;" />
+        <span class="pill">2 Pilihan Resmi</span>
+        <h2>Pilih Paket Sesuai Kebutuhan Sekolah</h2>
+        <p></p>
       </div>
 
       <div class="pricing-grid">
@@ -284,8 +272,8 @@
             <span class="pill" style="background:var(--gold-subtle);color:var(--gold-deep);">Fokus Guru &amp; Kurikulum</span>
             <h3 style="font-size:22px;margin:12px 0 4px;">SISKOR-ELRAAINY</h3>
             <p style="font-size:13px;color:var(--muted);margin:0;">Edisi khusus penilaian, ujian CBT &amp; koreksi otomatis.</p>
-            <div class="price-amt">Rp 15.000 <span style="font-size:13px;font-weight:600;color:var(--muted);">/siswa/thn</span></div>
-            <div style="font-size:13px;font-weight:700;color:var(--emerald);" id="totalSiskor">Estimasi: Rp 7.500.000 / tahun</div>
+            <!-- Slot harga kosong, otomatis diisi jika sudah diatur di Super Admin -->
+            <div class="price-slot" id="priceSiskorSlot"></div>
             <ul class="price-list">
               <li>✓ Bank Soal CBT &amp; Koreksi Otomatis AI</li>
               <li>✓ Manajemen Kelas, Mapel &amp; Template CSV Siswa</li>
@@ -301,8 +289,8 @@
             <span class="pill">Paling Lengkap • Ekosistem Terpadu</span>
             <h3 style="font-size:22px;margin:12px 0 4px;">EL-RAAINY Apps</h3>
             <p style="font-size:13px;color:var(--muted);margin:0;">Ekosistem manajemen sekolah &amp; madrasah menyeluruh.</p>
-            <div class="price-amt">Rp 35.000 <span style="font-size:13px;font-weight:600;color:var(--muted);">/siswa/thn</span></div>
-            <div style="font-size:13px;font-weight:700;color:var(--emerald);" id="totalFull">Estimasi: Rp 17.500.000 / tahun</div>
+            <!-- Slot harga kosong, otomatis diisi jika sudah diatur di Super Admin -->
+            <div class="price-slot" id="priceFullSlot"></div>
             <ul class="price-list">
               <li>✓ Semua fitur <strong>SISKOR-ELRAAINY</strong> termasuk</li>
               <li>✓ Master Siswa 5 Tab Status, Mutasi &amp; Kenaikan Kelas</li>
@@ -317,12 +305,12 @@
 
       <div class="payment-bar">
         <div>
-          <strong style="color:var(--emerald-deep);font-size:14px;">Cara Pembayaran &amp; Informasi Resmi</strong>
+          <strong style="color:var(--emerald-deep);font-size:14px;">Informasi Resmi &amp; Konsultasi</strong>
           <div style="font-size:13px;color:#065f46;margin-top:4px;">
-            Detail rekening resmi dan konfirmasi pembayaran dikelola langsung oleh pemilik EL-RAAINY melalui Panel Super Admin.
+            Detail resmi dan konfirmasi dikelola langsung oleh pemilik EL-RAAINY melalui Panel Super Admin.
           </div>
         </div>
-        <a id="waPayBtn" href="https://wa.me/6281234567890" target="_blank" class="btn btn-emerald" style="padding:10px 18px;font-size:13px;">Konfirmasi via WhatsApp</a>
+        <a id="waPayBtn" href="https://wa.me/6281234567890" target="_blank" class="btn btn-emerald" style="padding:10px 18px;font-size:13px;">Hubungi via WhatsApp</a>
       </div>
     </div>
   </section>
@@ -439,7 +427,7 @@
         <div>
           <strong style="color:#fff;">Navigasi</strong>
           <div style="display:grid;gap:6px;margin-top:8px;">
-            <a href="#harga">Paket &amp; Harga</a>
+            <a href="#paket">Paket</a>
             <a href="#fitur">Kenapa Kami</a>
             <a href="#perbandingan">Perbandingan</a>
             <a href="#demo">Minta Demo</a>
@@ -462,7 +450,7 @@
   </footer>
 
   <script>
-    // Nanti cukup isi 1 baris URL Web App Super Admin GAS Anda di sini setelah sinkronisasi di GitHub
+    // Nanti cukup isi 1 baris URL Web App Super Admin GAS Anda di sini
     const SUPER_ADMIN_API_URL = "";
 
     const ROLES = {
@@ -523,14 +511,6 @@
       `;
     }
 
-    function fmtIDR(n) { return 'Rp ' + Number(n).toLocaleString('id-ID'); }
-    function updateCalc() {
-      const qty = Number(document.getElementById('studentSlider').value || 500);
-      document.getElementById('studentCountLabel').textContent = qty + ' Siswa';
-      document.getElementById('totalSiskor').textContent = 'Estimasi: ' + fmtIDR(qty * 15000) + ' / tahun';
-      document.getElementById('totalFull').textContent = 'Estimasi: ' + fmtIDR(qty * 35000) + ' / tahun';
-    }
-
     function submitDemo(e) {
       e.preventDefault();
       const nama = document.getElementById('d_nama').value;
@@ -547,7 +527,6 @@
     }
 
     showRole('kepala');
-    updateCalc();
   </script>
 </body>
 </html>
