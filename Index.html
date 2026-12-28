@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EL-RAAINY — Transformasi Digital Sekolah &amp; Madrasah</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --emerald-deep: #064E3B;
+      --emerald: #047857;
+      --emerald-light: #10B981;
+      --emerald-subtle: #ECFDF5;
+      --navy: #0F172A;
+      --navy-slate: #1E293B;
+      --gold-deep: #D97706;
+      --gold: #F59E0B;
+      --gold-subtle: #FEF3C7;
+      --bg: #FFFFFF;
+      --bg-slate: #F8FAFC;
+      --border: #E2E8F0;
+      --text: #0F172A;
+      --muted: #475569;
+    }
+    * { box-sizing: border-box; font-family: "Plus Jakarta Sans", system-ui, sans-serif; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.6; }
+    a { text-decoration: none; color: inherit; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+
+    /* PROMO BANNER */
+    .promo-banner {
+      background: var(--emerald-deep); color: #fff; font-size: 13px; padding: 10px 16px;
+      display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; text-align: center;
+    }
+    .promo-badge {
+      background: var(--gold); color: var(--navy); font-weight: 800; font-size: 11px;
+      padding: 2px 10px; border-radius: 999px;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(255,255,255,0.9); backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 70px; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 19px; color: var(--emerald-deep); }
+    .brand-icon {
+      width: 36px; height: 36px; border-radius: 10px; background: var(--emerald-deep);
+      color: var(--gold); display: flex; align-items: center; justify-content: center; font-size: 18px;
+    }
+    .nav-links { display: flex; gap: 22px; font-size: 13.5px; font-weight: 600; color: var(--muted); }
+    .nav-links a:hover { color: var(--emerald); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      border-radius: 999px; padding: 11px 22px; font-size: 13.5px; font-weight: 700;
+      border: none; cursor: pointer; transition: 0.15s ease;
+    }
+    .btn-emerald { background: var(--emerald); color: #fff; box-shadow: 0 10px 24px -10px rgba(4,120,87,0.55); }
+    .btn-emerald:hover { background: var(--emerald-deep); }
+    .btn-gold { background: var(--gold); color: var(--navy); box-shadow: 0 10px 24px -10px rgba(245,158,11,0.55); }
+    .btn-gold:hover { background: #fbbf24; }
+    .btn-outline { background: #fff; border: 1.5px solid #cbd5e1; color: var(--navy); }
+    .btn-outline:hover { border-color: var(--emerald); color: var(--emerald); }
+
+    /* HERO */
+    .hero {
+      padding: 64px 0 56px;
+      background: radial-gradient(circle at 85% 20%, rgba(16,185,129,0.12), transparent 45%), #ffffff;
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 40px; align-items: center; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 5px 14px; border-radius: 999px;
+      font-size: 12px; font-weight: 700; background: var(--emerald-subtle); color: var(--emerald-deep);
+    }
+    h1 { font-size: clamp(30px, 4.2vw, 48px); font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; margin: 16px 0; }
+    .hero-sub { font-size: 16px; color: var(--muted); margin: 0 0 28px; max-width: 560px; }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+    .trust-row { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12.5px; font-weight: 600; color: var(--emerald-deep); }
+
+    /* HERO MOCK CARD */
+    .hero-card {
+      background: var(--navy); color: #fff; border-radius: 22px; padding: 24px;
+      box-shadow: 0 24px 60px -20px rgba(15,23,42,0.45); border: 1px solid #334155;
+    }
+    .mock-kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
+    .mock-box { background: #1E293B; border: 1px solid #334155; border-radius: 14px; padding: 14px; }
+    .mock-label { font-size: 11px; color: #94a3b8; }
+    .mock-val { font-size: 22px; font-weight: 800; margin-top: 4px; color: #34d399; }
+
+    /* MARQUEE BAND */
+    .marquee-band {
+      background: var(--navy); color: #e2e8f0; padding: 16px 0; font-size: 13px; font-weight: 700;
+      letter-spacing: 0.04em; text-align: center;
+    }
+    .marquee-items { display: flex; flex-wrap: wrap; justify-content: center; gap: 28px; }
+
+    /* SECTIONS */
+    section { padding: 68px 0; }
+    .bg-slate { background: var(--bg-slate); }
+    .sec-head { text-align: center; max-width: 680px; margin: 0 auto 40px; }
+    .sec-head h2 { font-size: clamp(24px, 3vw, 34px); font-weight: 800; margin: 10px 0 8px; letter-spacing: -0.02em; }
+    .sec-head p { color: var(--muted); font-size: 15px; margin: 0; }
+
+    /* PRICING */
+    .calc-box {
+      background: #fff; border: 1px solid var(--border); border-radius: 18px; padding: 20px 24px;
+      max-width: 620px; margin: 0 auto 30px; box-shadow: 0 4px 20px rgba(15,23,42,0.04);
+    }
+    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+    .price-card {
+      background: #fff; border: 1.5px solid var(--border); border-radius: 22px; padding: 30px;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .price-card.featured { border-color: var(--emerald); box-shadow: 0 20px 50px -24px rgba(4,120,87,0.4); }
+    .price-amt { font-size: 32px; font-weight: 800; color: var(--navy); margin: 12px 0 4px; }
+    .price-list { list-style: none; padding: 0; margin: 18px 0 24px; font-size: 13.5px; color: var(--muted); }
+    .price-list li { margin-bottom: 10px; display: flex; gap: 8px; align-items: flex-start; }
+
+    .payment-bar {
+      margin-top: 28px; background: var(--emerald-subtle); border: 1px solid #a7f3d0;
+      border-radius: 18px; padding: 20px 24px; display: flex; flex-wrap: wrap;
+      justify-content: space-between; align-items: center; gap: 16px;
+    }
+
+    /* FEATURES */
+    .feat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+    .feat-card {
+      background: #fff; border: 1px solid var(--border); border-radius: 18px; padding: 24px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .feat-card:hover { transform: translateY(-3px); box-shadow: 0 14px 30px -16px rgba(6,78,59,0.25); }
+    .feat-icon {
+      width: 44px; height: 44px; border-radius: 12px; background: var(--emerald-subtle);
+      color: var(--emerald); display: flex; align-items: center; justify-content: center;
+      font-size: 20px; margin-bottom: 14px;
+    }
+
+    /* TABLE */
+    .table-wrap { overflow-x: auto; background: #fff; border: 1px solid var(--border); border-radius: 18px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th, td { padding: 14px 16px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { background: var(--navy); color: #fff; font-weight: 700; }
+
+    /* ROLE TABS */
+    .tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 24px; }
+    .tab-btn {
+      border: 1.5px solid var(--border); background: #fff; color: var(--muted);
+      padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .tab-btn.active { background: var(--emerald-deep); color: #fff; border-color: var(--emerald-deep); }
+    .role-panel {
+      background: #fff; border: 1px solid var(--border); border-radius: 20px; padding: 28px;
+      box-shadow: 0 10px 30px -15px rgba(15,23,42,0.08);
+    }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-top: 20px; }
+    .kpi-card { background: var(--bg-slate); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
+
+    /* FAQ */
+    .faq-list { max-width: 780px; margin: 0 auto; display: grid; gap: 12px; }
+    details { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 16px 20px; }
+    summary { font-weight: 700; font-size: 14.5px; cursor: pointer; list-style: none; }
+    details p { font-size: 13.5px; color: var(--muted); margin: 10px 0 0; }
+
+    /* DEMO FORM */
+    .form-card {
+      background: #fff; border: 1px solid var(--border); border-radius: 22px; padding: 32px;
+      max-width: 760px; margin: 0 auto; box-shadow: 0 20px 50px -24px rgba(15,23,42,0.18);
+    }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+    label { display: block; font-size: 12px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+    input, textarea {
+      width: 100%; padding: 11px 14px; border: 1px solid #cbd5e1; border-radius: 12px;
+      font-size: 13.5px; outline: none; margin-bottom: 12px;
+    }
+    input:focus, textarea:focus { border-color: var(--emerald); }
+
+    /* FOOTER */
+    footer { background: var(--navy); color: #cbd5e1; padding: 48px 0 28px; font-size: 13px; }
+    .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 28px; margin-bottom: 28px; }
+    .footer-bottom { border-top: 1px solid #1e293b; padding-top: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+
+    @media (max-width: 860px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PROMO BANNER -->
+  <div class="promo-banner" id="promoBanner">
+    <span class="promo-badge">Tahun Ajaran Baru</span>
+    <span id="promoText">Promo Pendaftaran Tahun Ajaran Baru 2026/2027 — Konsultasi awal gratis via WhatsApp!</span>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <a href="#beranda" class="brand">
+        <div class="brand-icon">✦</div>
+        <span>EL-RAAINY</span>
+      </a>
+      <div class="nav-links">
+        <a href="#beranda">Beranda</a>
+        <a href="#harga">Paket &amp; Harga</a>
+        <a href="#fitur">Kenapa Kami</a>
+        <a href="#perbandingan">Perbandingan</a>
+        <a href="#simulasi">Simulasi Peran</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <a href="#demo" class="btn btn-emerald" style="padding:9px 18px;font-size:13px;">Minta Demo</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="beranda">
+    <div class="container hero-grid">
+      <div>
+        <span class="pill">✦ Ekosistem Digital Sekolah &amp; Madrasah</span>
+        <h1 id="heroTitle">Transformasi Digital Sekolah &amp; Madrasah dalam Satu Ekosistem Terpadu</h1>
+        <p class="hero-sub" id="heroSubtitle">
+          Kelola presensi, kedisiplinan, perangkat ajar, hingga penilaian CBT &amp; e-Rapor berbantuan AI. Tersedia 2 paket resmi: <strong>EL-RAAINY Apps</strong> (Lengkap) dan <strong>SISKOR-ELRAAINY</strong> (Penilaian &amp; Ujian).
+        </p>
+        <div class="hero-ctas">
+          <a href="#demo" class="btn btn-emerald">Minta Demo Gratis →</a>
+          <a id="waHeroBtn" href="https://wa.me/6281234567890" target="_blank" class="btn btn-gold">Konsultasi via WhatsApp</a>
+        </div>
+        <div class="trust-row">
+          <span>✓ Sesuai Kurikulum Merdeka &amp; Kemenag</span>
+          <span>✓ Siap RDM/EMIS</span>
+          <span>✓ Cloud Aman &amp; Backup Otomatis</span>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <strong style="font-size:14px;">Ringkasan Akademik Live</strong>
+          <span class="pill" style="background:rgba(16,185,129,0.2);color:#34d399;">● Aktif</span>
+        </div>
+        <div class="mock-kpis">
+          <div class="mock-box"><div class="mock-label">Kehadiran Siswa</div><div class="mock-val">98.4%</div></div>
+          <div class="mock-box"><div class="mock-label">e-Rapor Siap Cetak</div><div class="mock-val" style="color:#fbbf24;">100%</div></div>
+          <div class="mock-box"><div class="mock-label">Rerata Nilai Ujian</div><div class="mock-val" style="color:#38bdf8;">84.5</div></div>
+          <div class="mock-box"><div class="mock-label">Efisiensi Kertas</div><div class="mock-val" style="color:#c084fc;">68%</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE BAND -->
+  <div class="marquee-band">
+    <div class="container marquee-items">
+      <span>★ MAN &amp; MTs Terpadu</span>
+      <span>★ SMA &amp; SMK Swasta</span>
+      <span>★ Pondok Pesantren Modern</span>
+      <span>★ Yayasan Pendidikan Islam</span>
+    </div>
+  </div>
+
+  <!-- PRICING -->
+  <section class="bg-slate" id="harga">
+    <div class="container">
+      <div class="sec-head">
+        <span class="pill">Transparan &amp; Terjangkau</span>
+        <h2>Pilih 2 Paket Resmi Sesuai Kebutuhan Sekolah</h2>
+        <p>Harga di bawah merupakan estimasi per siswa/tahun dan dapat disesuaikan dengan skala sekolah atau yayasan.</p>
+      </div>
+
+      <div class="calc-box">
+        <div style="display:flex;justify-content:space-between;font-weight:700;font-size:14px;margin-bottom:8px;">
+          <span>Simulasi Jumlah Siswa:</span>
+          <span style="color:var(--emerald);" id="studentCountLabel">500 Siswa</span>
+        </div>
+        <input type="range" id="studentSlider" min="100" max="2000" step="50" value="500" oninput="updateCalc()" style="margin:0;" />
+      </div>
+
+      <div class="pricing-grid">
+        <div class="price-card">
+          <div>
+            <span class="pill" style="background:var(--gold-subtle);color:var(--gold-deep);">Fokus Guru &amp; Kurikulum</span>
+            <h3 style="font-size:22px;margin:12px 0 4px;">SISKOR-ELRAAINY</h3>
+            <p style="font-size:13px;color:var(--muted);margin:0;">Edisi khusus penilaian, ujian CBT &amp; koreksi otomatis.</p>
+            <div class="price-amt">Rp 15.000 <span style="font-size:13px;font-weight:600;color:var(--muted);">/siswa/thn</span></div>
+            <div style="font-size:13px;font-weight:700;color:var(--emerald);" id="totalSiskor">Estimasi: Rp 7.500.000 / tahun</div>
+            <ul class="price-list">
+              <li>✓ Bank Soal CBT &amp; Koreksi Otomatis AI</li>
+              <li>✓ Manajemen Kelas, Mapel &amp; Template CSV Siswa</li>
+              <li>✓ Akun Guru &amp; Siswa Terkelola Admin Sekolah</li>
+              <li>✓ API Key &amp; Drive Bridge Terpusat Super Admin</li>
+            </ul>
+          </div>
+          <a href="#demo" class="btn btn-outline" style="width:100%;">Pilih Paket Siskor</a>
+        </div>
+
+        <div class="price-card featured">
+          <div>
+            <span class="pill">Paling Lengkap • Ekosistem Terpadu</span>
+            <h3 style="font-size:22px;margin:12px 0 4px;">EL-RAAINY Apps</h3>
+            <p style="font-size:13px;color:var(--muted);margin:0;">Ekosistem manajemen sekolah &amp; madrasah menyeluruh.</p>
+            <div class="price-amt">Rp 35.000 <span style="font-size:13px;font-weight:600;color:var(--muted);">/siswa/thn</span></div>
+            <div style="font-size:13px;font-weight:700;color:var(--emerald);" id="totalFull">Estimasi: Rp 17.500.000 / tahun</div>
+            <ul class="price-list">
+              <li>✓ Semua fitur <strong>SISKOR-ELRAAINY</strong> termasuk</li>
+              <li>✓ Master Siswa 5 Tab Status, Mutasi &amp; Kenaikan Kelas</li>
+              <li>✓ Presensi Geofencing GPS, Jadwal KBM &amp; Piket</li>
+              <li>✓ Kurikulum KKTP, Aturan Raker (+/-) &amp; e-Rapor</li>
+              <li>✓ Template Surat Panggilan Alpa/SP &amp; Saklar Peran</li>
+            </ul>
+          </div>
+          <a href="#demo" class="btn btn-emerald" style="width:100%;">Pilih Paket EL-RAAINY Lengkap</a>
+        </div>
+      </div>
+
+      <div class="payment-bar">
+        <div>
+          <strong style="color:var(--emerald-deep);font-size:14px;">Cara Pembayaran &amp; Informasi Resmi</strong>
+          <div style="font-size:13px;color:#065f46;margin-top:4px;">
+            Detail rekening resmi dan konfirmasi pembayaran dikelola langsung oleh pemilik EL-RAAINY melalui Panel Super Admin.
+          </div>
+        </div>
+        <a id="waPayBtn" href="https://wa.me/6281234567890" target="_blank" class="btn btn-emerald" style="padding:10px 18px;font-size:13px;">Konfirmasi via WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="fitur">
+    <div class="container">
+      <div class="sec-head">
+        <span class="pill">Kenapa Memilih Kami?</span>
+        <h2>Dirancang Khusus untuk Realitas Sekolah di Indonesia</h2>
+        <p>Fokus pada kemudahan guru, ketertiban administrasi, dan transparansi bagi orang tua.</p>
+      </div>
+      <div class="feat-grid">
+        <div class="feat-card"><div class="feat-icon">📝</div><h3>CBT &amp; Asesmen Terpadu</h3><p style="font-size:13.5px;color:var(--muted);">Koreksi otomatis, analisis butir soal, dan dukungan esai berbantuan AI.</p></div>
+        <div class="feat-card"><div class="feat-icon">📘</div><h3>e-Rapor Kurikulum Merdeka</h3><p style="font-size:13.5px;color:var(--muted);">Selaras dengan format Kemendikbud dan Kemenag, lengkap dengan leger nilai.</p></div>
+        <div class="feat-card"><div class="feat-icon">📍</div><h3>Presensi QR &amp; Geofencing</h3><p style="font-size:13.5px;color:var(--muted);">Validasi radius GPS sekolah untuk kehadiran guru dan siswa yang akurat.</p></div>
+        <div class="feat-card"><div class="feat-icon">👨‍👩‍👧</div><h3>Portal Orang Tua</h3><p style="font-size:13.5px;color:var(--muted);">Pantau kehadiran, nilai, dan catatan karakter anak secara real-time.</p></div>
+        <div class="feat-card"><div class="feat-icon">⚖</div><h3>Kedisiplinan &amp; Poin</h3><p style="font-size:13.5px;color:var(--muted);">Aturan nilai raker (+/-), poin pelanggaran, dan surat panggilan otomatis.</p></div>
+        <div class="feat-card"><div class="feat-icon">🛡</div><h3>Keamanan Cloud Terpusat</h3><p style="font-size:13.5px;color:var(--muted);">Backup otomatis, kontrol lisensi multi-sekolah, dan jejak audit sistem.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPARISON -->
+  <section class="bg-slate" id="perbandingan">
+    <div class="container">
+      <div class="sec-head"><h2>Perbandingan Fitur Kedua Paket</h2></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Fitur / Modul</th><th>SISKOR-ELRAAINY</th><th>EL-RAAINY Apps (Lengkap)</th></tr></thead>
+          <tbody>
+            <tr><td>Bank Soal CBT &amp; Koreksi AI</td><td>✅ Termasuk</td><td>✅ Termasuk</td></tr>
+            <tr><td>Manajemen Kelas, Mapel &amp; Template CSV Siswa</td><td>✅ Termasuk</td><td>✅ Termasuk</td></tr>
+            <tr><td>Manajemen Akun Guru &amp; Siswa</td><td>✅ Termasuk</td><td>✅ Termasuk</td></tr>
+            <tr><td>Master Siswa 5 Tab Status (Mutasi/Lulus)</td><td>—</td><td>✅ Termasuk</td></tr>
+            <tr><td>Jadwal KBM &amp; Jadwal Piket Harian</td><td>—</td><td>✅ Termasuk</td></tr>
+            <tr><td>Kurikulum &amp; Batas Minimal KKTP</td><td>—</td><td>✅ Termasuk</td></tr>
+            <tr><td>Aturan Nilai Raker (+/-) &amp; Poin Tatib</td><td>—</td><td>✅ Termasuk</td></tr>
+            <tr><td>Template Rapor, Surat Panggilan (SP/Alpa)</td><td>—</td><td>✅ Termasuk</td></tr>
+            <tr><td>Geofencing GPS Presensi &amp; Kalender Akademik</td><td>—</td><td>✅ Termasuk</td></tr>
+            <tr><td>Saklar Fitur Peran &amp; Tata Tertib Sekolah</td><td>—</td><td>✅ Termasuk</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROLE SIMULATION -->
+  <section id="simulasi">
+    <div class="container">
+      <div class="sec-head">
+        <span class="pill">Simulasi Peran</span>
+        <h2>Lihat Pengalaman Setiap Pengguna di SMA/MA Nusantara Cendekia</h2>
+      </div>
+      <div class="tabs">
+        <button class="tab-btn active" onclick="showRole('kepala', this)">Kepala Madrasah / Yayasan</button>
+        <button class="tab-btn" onclick="showRole('guru', this)">Guru Mata Pelajaran</button>
+        <button class="tab-btn" onclick="showRole('walas', this)">Wali Kelas</button>
+        <button class="tab-btn" onclick="showRole('siswa', this)">Siswa &amp; Orang Tua</button>
+      </div>
+      <div class="role-panel" id="rolePanel"></div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="bg-slate" id="faq">
+    <div class="container">
+      <div class="sec-head"><h2>Pertanyaan yang Sering Diajukan (FAQ)</h2></div>
+      <div class="faq-list">
+        <details><summary>Apakah data sekolah kami aman?</summary><p>Ya. Setiap sekolah memiliki isolasi data dan dikelola dengan cadangan otomatis serta jejak audit di panel Super Admin.</p></details>
+        <details><summary>Apakah sesuai dengan Kurikulum Merdeka &amp; Kemenag?</summary><p>Sangat sesuai. Sistem mendukung KKTP, capaian pembelajaran, dan format pelaporan resmi sekolah/madrasah.</p></details>
+        <details><summary>Bagaimana cara migrasi data siswa dari Excel?</summary><p>Cukup unduh template CSV yang tersedia di panel Admin Sekolah, isi data siswa, lalu unggah kembali untuk pembuatan akun otomatis.</p></details>
+        <details><summary>Apakah guru perlu pelatihan khusus?</summary><p>Antarmuka dirancang sederhana dan ramah guru, disertai sesi demo dan pendampingan awal.</p></details>
+        <details><summary>Bisakah sekolah mencoba dulu sebelum berlangganan?</summary><p>Tentu, silakan isi formulir permintaan demo di bawah ini untuk menjadwalkan presentasi langsung.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEMO FORM -->
+  <section id="demo">
+    <div class="container">
+      <div class="sec-head">
+        <span class="pill">Jadwalkan Presentasi</span>
+        <h2>Minta Demo Gratis Sekarang</h2>
+        <p>Kirimkan jadwal yang Anda inginkan untuk sesi demo langsung.</p>
+      </div>
+      <div class="form-card">
+        <form onsubmit="submitDemo(event)">
+          <div class="form-grid">
+            <div><label>Nama Lengkap</label><input type="text" id="d_nama" required placeholder="Nama Anda" /></div>
+            <div><label>Nama Sekolah / Madrasah</label><input type="text" id="d_sekolah" required placeholder="Contoh: MAN 6 Jakarta" /></div>
+            <div><label>Email Aktif</label><input type="email" id="d_email" required placeholder="email@sekolah.sch.id" /></div>
+            <div><label>Nomor WhatsApp</label><input type="text" id="d_wa" required placeholder="0812xxxxxxxx" /></div>
+            <div><label>Tanggal Jadwal Demo</label><input type="date" id="d_jadwal" required /></div>
+            <div><label>Alamat / Kota</label><input type="text" id="d_alamat" required placeholder="Kota / Kabupaten" /></div>
+          </div>
+          <label>Pesan Tambahan (Opsional)</label>
+          <textarea id="d_notes" rows="2" placeholder="Tulis paket yang diminati atau jumlah siswa..."></textarea>
+          <button type="submit" class="btn btn-emerald" id="d_btn" style="width:100%;">Kirim Permintaan Demo</button>
+        </form>
+        <p id="demoMsg" style="text-align:center;font-size:13.5px;font-weight:700;margin-top:14px;color:var(--emerald);"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <strong style="color:#fff;font-size:17px;">EL-RAAINY</strong>
+          <p style="margin-top:8px;">Ekosistem manajemen sekolah &amp; madrasah terpadu: EL-RAAINY Apps &amp; SISKOR-ELRAAINY.</p>
+        </div>
+        <div>
+          <strong style="color:#fff;">Navigasi</strong>
+          <div style="display:grid;gap:6px;margin-top:8px;">
+            <a href="#harga">Paket &amp; Harga</a>
+            <a href="#fitur">Kenapa Kami</a>
+            <a href="#perbandingan">Perbandingan</a>
+            <a href="#demo">Minta Demo</a>
+          </div>
+        </div>
+        <div>
+          <strong style="color:#fff;">Kontak Resmi</strong>
+          <div style="display:grid;gap:6px;margin-top:8px;">
+            <span id="footEmail">Email: mapelskiman6jkt@gmail.com</span>
+            <span id="footWa">WhatsApp: 6281234567890</span>
+            <span>Indonesia</span>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 EL-RAAINY. Hak cipta dilindungi.</span>
+        <a id="adminLink" href="#" target="_blank" style="color:#94a3b8;">Panel Super Admin</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Nanti cukup isi 1 baris URL Web App Super Admin GAS Anda di sini setelah sinkronisasi di GitHub
+    const SUPER_ADMIN_API_URL = "";
+
+    const ROLES = {
+      kepala: {
+        title: 'Kepala Madrasah & Yayasan',
+        desc: 'Dasbor eksekutif untuk memantau performa akademik, ketercapaian KKTP, dan kedisiplinan guru-siswa secara menyeluruh.',
+        kpis: [
+          { l: 'Tingkat Kehadiran Sekolah', v: '98.2%', s: '+1.4% bulan ini' },
+          { l: 'Kesiapan e-Rapor Kemenag', v: '100%', s: 'Terverifikasi Waka Kurikulum' },
+          { l: 'Efisiensi Operasional', v: '68%', s: 'Penghematan kertas & cetak' }
+        ]
+      },
+      guru: {
+        title: 'Guru Mata Pelajaran',
+        desc: 'Kelola bank soal CBT, input nilai formatif & sumatif otomatis, serta koreksi esai berbantuan AI.',
+        kpis: [
+          { l: 'Ujian CBT Selesai Dikoreksi', v: '24 Kelas', s: 'Otomatis & Akurat' },
+          { l: 'Bank Soal Terindeks', v: '1.450 Butir', s: 'PG & Uraian' },
+          { l: 'Rerata Nilai Asesmen', v: '84.5', s: 'Melampaui KKTP 75' }
+        ]
+      },
+      walas: {
+        title: 'Wali Kelas',
+        desc: 'Leger nilai gabungan, catatan karakter, dan cetak rapor instan format resmi sekolah/madrasah.',
+        kpis: [
+          { l: 'Data Siswa Binaan', v: '36 Siswa', s: 'Kelas XI MIPA 1' },
+          { l: 'Catatan Karakter Terisi', v: '36 / 36', s: 'Lengkap' },
+          { l: 'Status Leger Rapor', v: 'Siap Disahkan', s: 'Tanda Tangan Digital' }
+        ]
+      },
+      siswa: {
+        title: 'Siswa & Orang Tua',
+        desc: 'Akses transparan melalui HP: notifikasi presensi real-time, jadwal pelajaran, dan grafik perkembangan nilai.',
+        kpis: [
+          { l: 'Kehadiran Siswa', v: '100%', s: 'Tepat waktu' },
+          { l: 'Peringkat Kelas', v: 'Peringkat 3', s: 'Rerata 88.4' },
+          { l: 'Status Administrasi', v: 'Tercatat', s: 'Bulan Berjalan' }
+        ]
+      }
+    };
+
+    function showRole(key, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      const r = ROLES[key];
+      document.getElementById('rolePanel').innerHTML = `
+        <h3 style="margin:0 0 6px;font-size:20px;">${r.title}</h3>
+        <p style="margin:0;color:var(--muted);font-size:14px;">${r.desc}</p>
+        <div class="kpi-grid">
+          ${r.kpis.map(k => `
+            <div class="kpi-card">
+              <div style="font-size:12px;color:var(--muted);">${k.l}</div>
+              <div style="font-size:24px;font-weight:800;color:var(--emerald-deep);margin:4px 0;">${k.v}</div>
+              <div style="font-size:12px;color:var(--emerald);font-weight:600;">${k.s}</div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function fmtIDR(n) { return 'Rp ' + Number(n).toLocaleString('id-ID'); }
+    function updateCalc() {
+      const qty = Number(document.getElementById('studentSlider').value || 500);
+      document.getElementById('studentCountLabel').textContent = qty + ' Siswa';
+      document.getElementById('totalSiskor').textContent = 'Estimasi: ' + fmtIDR(qty * 15000) + ' / tahun';
+      document.getElementById('totalFull').textContent = 'Estimasi: ' + fmtIDR(qty * 35000) + ' / tahun';
+    }
+
+    function submitDemo(e) {
+      e.preventDefault();
+      const nama = document.getElementById('d_nama').value;
+      const sekolah = document.getElementById('d_sekolah').value;
+      const wa = document.getElementById('d_wa').value;
+      const jadwal = document.getElementById('d_jadwal').value;
+      const text = encodeURIComponent(`Halo EL-RAAINY, saya ${nama} dari ${sekolah} ingin menjadwalkan demo pada ${jadwal}. Kontak WA: ${wa}.`);
+      document.getElementById('demoMsg').innerHTML = `✅ Formulir diterima! <a href="https://wa.me/6281234567890?text=${text}" target="_blank" style="text-decoration:underline;">Klik di sini untuk konfirmasi langsung via WhatsApp</a>.`;
+      e.target.reset();
+    }
+
+    if (SUPER_ADMIN_API_URL) {
+      document.getElementById('adminLink').href = SUPER_ADMIN_API_URL;
+    }
+
+    showRole('kepala');
+    updateCalc();
+  </script>
+</body>
+</html>
